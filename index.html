@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Ericsson Valencia se une al portafolio!</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- <link rel="icon" href="icono.png" type="image/png"> -->
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="music/smash_theme.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="ultimate-container">
+
+        <header class="player-id">
+            <div class="player-photo-container">
+                <!-- Asegúrate de que tu foto esté en la carpeta raíz o en /img/ -->
+                <img src="foto_ultimate.jpg" alt="Foto de Ericsson Valencia" class="player-photo">
+            </div>
+            <div class="player-details">
+                <h1 id="main-title">ERICSSO WILLIAN VALENCIA</h1>
+                <p id="player-subtitle">¡Un nuevo retador se acerca!</p>
+                <div class="title-swoosh"></div> 
+            </div>
+        </header>
+
+        <nav class="mode-select">
+            <button class="nav-tab active" data-tab="about">
+                <span>[ DATOS PERSONALES ]</span>
+            </button>
+            <button class="nav-tab" data-tab="purpose">
+                <span>[ MISIÓN DEL PROYECTO ]</span>
+            </button>
+            <button class="nav-tab" data-tab="upload-section">
+                <span>[ ARCHIVOS / BAÚL ]</span>
+            </button>
+        </nav>
+
+        <main class="main-stage">
+            
+            <section id="about" class="stage-content active">
+                <h2>PERFIL DE COMBATIENTE</h2>
+                <div class="ui-box">
+                    <p><strong>Unidad:</strong> Ericsson Valencia (25 Años)</p>
+                    <p><strong>Roster:</strong> Ingeniería en Sistemas, UMG (Retalhuleu)</p>
+                    <p><strong>Atributos:</strong> Afinidad por 'Familia' y 'Amigos'.</p>
+                    <p><strong>Especiales:</strong> Fútbol (Físico), Ejercicio (Stamina), Lectura (Intelecto).</p>
+                    <p><strong>Ítem de Curación:</strong> Camarones.</p>
+                </div>
+            </section>
+
+            <section id="purpose" class="stage-content">
+                <h2>MISIÓN DEL PROYECTO</h2>
+                <div class="ui-box">
+                    <p>
+                        El objetivo principal de esta interfaz es documentar y
+                        exponer los datos de progreso adquiridos en el
+                        <strong>Segundo Semestre</strong> de la carrera.
+                    </p>
+                    <p>
+                        Todos los archivos subidos sirven como un registro
+                        público del avance en el entrenamiento.
+                    </p>
+                </div>
+            </section>
+
+            <section id="upload-section" class="stage-content">
+                <h2>ARCHIVOS / BAÚL</h2>
+
+                <!-- Caja para tus 6 botones de proyectos -->
+                <div class="ui-box" style="margin-bottom: 30px;">
+                    <h3>Mis Proyectos de GitHub (Ejercicios)</h3>
+                    <!-- Esta clase "static-project-list" es la que usa el CSS para dar el diseño -->
+                    <ul class="static-project-list">
+                        <li><a href="https://github.com/evalenciau-coder/Ejercicio.1/blob/main/Ejercicio%201.cpp" target="_blank">Ejercicio 1</a></li>
+                        <li><a href="https://github.com/evalenciau-coder/Ejercicios.finales.proyecto.de.Algoritmos/blob/main/ejercicio%202%20c%2B%2B.cpp" target="_blank">Ejercicio 2</a></li>
+                        <li><a href="https://github.com/evalenciau-coder/Ejercicio.3/blob/main/Ejercicio%203.cpp" target="_blank">Ejercicio 3</a></li>
+                        <li><a href="https://github.com/evalenciau-coder/Ejercico-4/blob/main/Ejercicio%204..cpp" target="_blank">Ejercicio 4</a></li>
+                        <li><a href="https://github.com/evalenciau-coder/Ejercicio.5/blob/main/Ejercicio%205.cpp" target="_blank">Ejercicio 5</a></li>
+                        <li><a href="https://github.com/evalenciau-coder/Ejercicio.6/blob/main/Ejercicio%206.cpp" target="_blank">Ejercicio 6</a></li>
+                    </ul>
+                </div>
+
+        <footer class="ultimate-footer">
+            <p>PORTAFOLIO v2.0 :: ERICSSON VALENCIA :: TODOS LOS DERECHOS RESERVADOS</p>
+            </a>
+        </footer>
+
+    </div>
+
+    <!-- Tu script (Va DE ÚLTIMO) -->
+    <script src="app.js"></script>
+</body>
+</html>

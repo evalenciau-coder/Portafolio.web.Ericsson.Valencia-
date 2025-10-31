@@ -1,0 +1,402 @@
+/* --- Variables de Estilo Super Smash Bros. Ultimate (Más Colorido) --- */
+:root {
+    --ssbu-bg-dark: #120A2F;       /* Fondo ultra oscuro, casi morado */
+    --ssbu-panel-bg: #220F4B;      /* Fondo de paneles (morado oscuro) */
+    --ssbu-border-light: #5A1E9A;  /* Morado para bordes */
+    --ssbu-text-light: #F0F2F5;    /* Blanco casi puro para texto */
+    
+    --ssbu-accent-blue: #00E6FF;   /* Azul eléctrico vibrante */
+    --ssbu-accent-orange: #FF5722; /* Naranja rojizo vibrante */
+    --ssbu-accent-green: #3DED97;  /* Verde neón */
+    --ssbu-accent-purple: #9C27B0; /* Morado intenso */
+    --ssbu-accent-yellow: #FFEA00; /* Amarillo brillante */
+    
+    --font-title: 'Russo One', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+    
+    --hover-transition: all 0.2s ease-in-out;
+    --angle-cut-right: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+    --angle-cut-left: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* --- Reseteo Básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--ssbu-bg-dark);
+    color: var(--ssbu-text-light);
+    line-height: 1.7;
+    background-image: 
+        radial-gradient(circle at center, rgba(var(--ssbu-accent-purple), 0.2) 0%, transparent 70%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.05) 2px, transparent 2px, transparent 4px);
+    background-attachment: fixed;
+    padding: 20px;
+}
+
+.ultimate-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 3px solid var(--ssbu-accent-blue);
+    background-color: var(--ssbu-panel-bg);
+    box-shadow: 0 0 40px rgba(0, 230, 255, 0.5), inset 0 0 15px rgba(255, 87, 34, 0.3);
+    overflow: hidden;
+}
+
+/* --- (Req 1) Player ID (Header) --- */
+.player-id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+    background: linear-gradient(90deg, var(--ssbu-accent-purple) 0%, var(--ssbu-bg-dark) 100%);
+    border-bottom: 3px solid var(--ssbu-accent-orange);
+    box-shadow: inset 0 -5px 15px rgba(255, 87, 34, 0.3);
+}
+
+.player-photo-container {
+    flex-shrink: 0;
+    border: 5px solid var(--ssbu-accent-yellow);
+    clip-path: var(--angle-cut-left);
+    transition: var(--hover-transition);
+    box-shadow: 0 0 20px rgba(255, 234, 0, 0.7);
+}
+.player-photo-container:hover {
+    transform: scale(1.05);
+    border-color: var(--ssbu-accent-blue);
+    box-shadow: 0 0 25px rgba(0, 230, 255, 0.9);
+}
+
+.player-photo {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.5) brightness(1.1);
+    clip-path: var(--angle-cut-left);
+}
+
+.player-details {
+    flex-grow: 1;
+}
+
+.player-details h1 {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    color: var(--ssbu-text-light);
+    text-shadow: 0 0 15px var(--ssbu-text-light), 0 0 20px var(--ssbu-accent-blue);
+    line-height: 1.1;
+}
+
+#player-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ssbu-accent-green);
+    text-shadow: 0 0 10px rgba(61, 237, 151, 0.7);
+    margin-top: 5px;
+}
+
+.title-swoosh {
+    height: 6px;
+    width: 100%;
+    margin-top: 15px;
+    background: linear-gradient(90deg, 
+        var(--ssbu-accent-orange) 0%, 
+        var(--ssbu-accent-yellow) 25%,
+        var(--ssbu-accent-blue) 75%, 
+        transparent 100%
+    );
+    box-shadow: 0 0 15px rgba(255, 87, 34, 0.7);
+}
+
+/* --- (Req 6) Navegación (Modo de Juego) --- */
+.mode-select {
+    display: flex;
+    background-color: var(--ssbu-panel-bg);
+    border-bottom: 2px solid var(--ssbu-accent-green);
+    box-shadow: inset 0 -3px 10px rgba(61, 237, 151, 0.3);
+}
+
+.nav-tab {
+    flex-grow: 1;
+    padding: 18px 20px;
+    background-color: transparent;
+    border: none;
+    border-right: 1px solid var(--ssbu-border-light);
+    font-family: var(--font-title);
+    font-size: 1rem;
+    color: var(--ssbu-text-light);
+    cursor: pointer;
+    position: relative;
+    transition: var(--hover-transition);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+.nav-tab:last-child { border-right: none; }
+
+.nav-tab:hover {
+    background-color: rgba(0, 230, 255, 0.15);
+    color: var(--ssbu-accent-blue);
+    text-shadow: 0 0 10px var(--ssbu-accent-blue);
+}
+
+.nav-tab.active {
+    color: var(--ssbu-accent-yellow);
+    background-color: rgba(255, 234, 0, 0.1);
+    text-shadow: 0 0 12px var(--ssbu-accent-yellow);
+}
+.nav-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; 
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ssbu-accent-blue), var(--ssbu-accent-green));
+    clip-path: var(--angle-cut-left);
+    box-shadow: 0 0 15px var(--ssbu-accent-blue);
+}
+
+/* --- Contenido del Escenario --- */
+.main-stage {
+    padding: 30px;
+}
+
+.stage-content {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+.stage-content.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.stage-content h2 {
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    color: var(--ssbu-accent-orange);
+    text-shadow: 0 0 10px var(--ssbu-accent-orange);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ssbu-accent-green);
+}
+
+.ui-box {
+    background: linear-gradient(135deg, rgba(var(--ssbu-accent-purple), 0.2) 0%, rgba(var(--ssbu-bg-dark), 0.5) 100%);
+    border: 1px solid var(--ssbu-border-light);
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 10px rgba(var(--ssbu-accent-purple), 0.5);
+}
+
+/* Título para la lista de proyectos de GitHub */
+.ui-box h3 {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    color: var(--ssbu-accent-yellow);
+    text-shadow: 0 0 8px rgba(255, 234, 0, 0.5);
+    margin-bottom: 10px;
+}
+
+/* --- (Req 4) Sección de Archivos (El Baúl) --- */
+.file-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+}
+
+.ultimate-input {
+    width: 100%;
+    padding: 12px;
+    font-family: var(--font-body);
+    background: var(--ssbu-text-light);
+    border: 2px solid var(--ssbu-accent-blue);
+    color: var(--ssbu-bg-dark);
+    margin-bottom: 15px;
+}
+
+.ultimate-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, var(--ssbu-accent-blue), var(--ssbu-accent-green));
+    border: none;
+    color: var(--ssbu-text-light);
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--hover-transition);
+    clip-path: var(--angle-cut-right);
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 20px rgba(0, 230, 255, 0.5);
+}
+.ultimate-btn:hover {
+    background: linear-gradient(45deg, var(--ssbu-accent-orange), var(--ssbu-accent-yellow));
+    color: var(--ssbu-bg-dark);
+    transform: scale(1.02);
+    box-shadow: 0 0 25px var(--ssbu-accent-orange);
+}
+
+.system-message {
+    margin-top: 15px;
+    color: var(--ssbu-accent-yellow);
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(255, 234, 0, 0.5);
+}
+
+#files-list {
+    list-style: none;
+    padding: 0; /* Aseguramos que no haya padding */
+}
+.file-item {
+    background: rgba(var(--ssbu-bg-dark), 0.6);
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid var(--ssbu-border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--hover-transition);
+    clip-path: var(--angle-cut-left);
+    box-shadow: inset 0 0 8px rgba(var(--ssbu-accent-purple), 0.3);
+    position: relative; 
+}
+.file-item:hover {
+    background-color: rgba(var(--ssbu-accent-blue), 0.2);
+    border-color: var(--ssbu-accent-blue);
+    box-shadow: inset 0 0 15px rgba(0, 230, 255, 0.5);
+}
+.file-item a {
+    color: var(--ssbu-text-light);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+.file-item a:hover {
+    color: var(--ssbu-accent-blue);
+    text-shadow: 0 0 10px var(--ssbu-accent-blue);
+}
+.file-tag {
+    font-size: 0.85rem;
+    font-family: var(--font-title);
+    color: var(--ssbu-accent-orange);
+    text-shadow: 0 0 8px rgba(255, 87, 34, 0.5);
+}
+
+/* --- Footer --- */
+.ultimate-footer {
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(90deg, var(--ssbu-bg-dark), var(--ssbu-accent-purple));
+    color: var(--ssbu-text-light);
+    font-family: var(--font-title);
+    font-size: 0.8rem;
+    border-top: 2px solid var(--ssbu-accent-orange);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* --- Responsividad --- */
+@media (max-width: 768px) {
+    body { padding: 0; }
+    .ultimate-container { border: none; }
+    .player-id { flex-direction: column; text-align: center; padding: 20px; gap: 20px; }
+    .player-details h1 { font-size: 2.2rem; }
+    .title-swoosh { height: 3px; margin-top: 10px; }
+    .mode-select { flex-direction: column; }
+    .nav-tab { border-right: none; border-bottom: 1px solid var(--ssbu-border-light); font-size: 0.9rem; }
+    .nav-tab.active::after { clip-path: none; height: 3px; }
+    .file-grid { grid-template-columns: 1fr; }
+    .main-stage { padding: 20px; }
+    .stage-content h2 { font-size: 1.8rem; }
+    .ultimate-btn { font-size: 1rem; padding: 12px; }
+    .file-item a { font-size: 1rem; }
+}
+
+/* --- Estilos para Controles de Música --- */
+#bg-music {
+    display: none; 
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 1000;
+    width: 250px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+#bg-music:hover {
+    opacity: 1;
+}
+
+/* --- Estilos para Botón de Borrar --- */
+.delete-btn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--ssbu-accent-orange);
+    color: var(--ssbu-text-light);
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-family: var(--font-title);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--hover-transition);
+    line-height: 25px;
+}
+.delete-btn:hover {
+    background-color: red;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 0 10px red;
+}
+
+
+/* --- (ESTILOS PARA TUS 6 BOTONES) --- */
+.static-project-list {
+    list-style: none; /* Quita los puntos de la lista */
+    padding: 0;
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* 3 columnas */
+    gap: 10px; /* Espacio entre los botones */
+}
+
+/* Estilo para cada botón (enlace) */
+.static-project-list li a {
+    display: block;
+    padding: 10px;
+    background: rgba(var(--ssbu-bg-dark), 0.6);
+    border: 1px solid var(--ssbu-border-light);
+    color: var(--ssbu-text-light);
+    text-decoration: none;
+    font-family: var(--font-title);
+    font-size: 0.9rem;
+    text-align: center;
+    clip-path: var(--angle-cut-right); /* El corte de esquina de SSBU */
+    transition: var(--hover-transition);
+}
+
+/* Efecto al pasar el mouse */
+.static-project-list li a:hover {
+    background-color: var(--ssbu-accent-green); /* Verde neón al pasar el mouse */
+    color: var(--ssbu-bg-dark); /* Texto oscuro */
+    transform: scale(1.05); /* Efecto de zoom */
+    box-shadow: 0 0 15px var(--ssbu-accent-green); /* Brillo verde */
+}
+
+/* Ajuste para que los botones se vean bien en móvil */
+@media (max-width: 768px) {
+    .static-project-list {
+        grid-template-columns: 1fr; /* 1 columna en móvil */
+    }
+}
+
